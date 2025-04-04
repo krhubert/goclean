@@ -1,0 +1,39 @@
+# TODO
+version: 2
+updates:
+  - package-ecosystem: "gomod"
+    directory: "/" # Location of package manifests
+    groups:
+      go-dependencies:
+        update-types:
+          - "minor"
+          - "patch"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+        exclude-patterns:
+          - "@chromatic-com/storybook"
+          - "@storybook/*"
+          - "@tanstack/*"
+          - "storybook"
+      development-dependencies:
+        dependency-type: "development"
+        exclude-patterns:
+          - "@chromatic-com/storybook"
+          - "@storybook/*"
+          - "@tanstack/*"
+          - "storybook"
+      storybook:
+        patterns:
+          - "@chromatic-com/storybook"
+          - "@storybook/*"
+          - "storybook"
+      tanstack:
+        patterns:
+          - "@tanstack/*"

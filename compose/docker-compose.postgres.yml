@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:17.4-alpine3.20
+    environment:
+      POSTGRES_PASSWORD: pass
+      POSTGRES_USER: appuser
+      POSTGRES_DB: app
+    ports:
+      - '5432:5432'
+    volumes:
+      - ./volumes/postgres/:/docker-entrypoint-initdb.d
+
+      # postgres <18 does not support uuidv7 generation.
+      # this part will be no longer needed when after migrating to postgres >=18
+      - ./volumes/postgres/lib/pg_uuidv7.so:/usr/local/lib/postgresql/pg_uuidv7.so:ro
+      - ./volumes/postgres/share/extension/pg_uuidv7--1.6.sql:/usr/local/share/postgresql/extension/pg_uuidv7--1.6.sql:ro
+      - ./volumes/postgres/share/extension/pg_uuidv7.control:/usr/local/share/postgresql/extension/pg_uuidv7.control:ro
+    healthcheck:
+      test: ['CMD-SHELL', "pg_isready -d app -U appuser"]
+      interval: 1s
+      timeout: 1s
+      retries: 20

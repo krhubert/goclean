@@ -1,0 +1,36 @@
+[settings]
+experimental = true
+activate_aggressive = true
+
+[tools]
+age = "v1.2.1"
+air = "v1.63.0"
+bazelisk = "v1.27.0"
+buf = "v1.57.2"
+cosign = "v2.6.0"
+gcloud = "540.0.0"
+git-lfs = "v3.7.0"
+github-cli = "v2.80.0"
+go = "1.25.1"
+golangci-lint = "v2.5.0"
+gotestsum = "v1.13.0"
+protoc = "v32.1"
+protoc-gen-go = "v1.36.9"
+sops = "v3.10.2"
+temporal = "v1.28.1"
+terraform = "v1.13.3"
+trivy = "v0.66.0"
+yq = "v4.47.2"
+
+# Download, build and install external go tools that 
+# are not part of mise registry.
+"go:github.com/pressly/goose/v3/cmd/goose" = "v3.25.0"
+# "go:github.com/riverqueue/river/cmd/river" = "v0.25.0" TODO: fix mise registry issue
+"go:github.com/sqlc-dev/sqlc/cmd/sqlc" = "v1.30.0"
+"go:github.com/vladopajic/go-test-coverage/v2" = "v2.17.0"
+"go:go.uber.org/mock/mockgen" = "v0.6.0"
+"go:golang.org/x/tools/cmd/goimports" = "v0.37.0"
+"go:golang.org/x/vuln/cmd/govulncheck" = "v1.1.4"
+
+[env]
+_.path = '.bin'

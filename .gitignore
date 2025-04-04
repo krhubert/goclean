@@ -1,0 +1,51 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# test binary, built with `go test -c`
+*.test
+
+# binary file output from 'go build', 'go install', or 'go run'
+main
+
+# code coverage profiles and other test artifacts
+*.out
+coverage.*
+*-coverage-out-*
+*.coverprofile
+profile.cov
+
+# temporary directories and files
+**/tmp/
+**/dist/
+
+# editor
+.idea/
+.vscode/
+
+# internal tools bin directory to store build artifacts
+.bin/
+
+# direnv setup
+**/.direnv/profile/envrc.profile
+
+**/.direnv/env/*
+!**/.direnv/env/.gitkeep
+!**/.direnv/env/dev.env
+
+**/.direnv/aliases/*
+!**/.direnv/aliases/.gitkeep
+
+# go vendor
+vendor/
+
+# secrets
+**/*.secret
+**/*.secret.env
+**/*.secrets
+**/*.secrets.env
+
+

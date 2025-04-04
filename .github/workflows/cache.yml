@@ -1,0 +1,72 @@
+name: backend api cache
+
+on:
+  push:
+    branches:
+      - main
+
+  # run cache twice a day (without weekends) to update golang build cache
+  schedule:
+    - cron: '0 8 * * 1-5'
+    - cron: '0 17 * * 1-5'
+
+  # allow manual cache update
+  workflow_dispatch:
+
+env:
+  golangci_version: 'v1.64.4'
+  GH_ACCESS_TOKEN: ${{ secrets.GH_ACCESS_TOKEN }}
+  GOENV: go.env
+
+jobs:
+  backend-cache-restore:
+    runs-on: ubuntu-latest
+    outputs:
+      cache-hit: ${{ steps.cache.outputs.cache-hit }}
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: check if cache is up to date
+        uses: actions/cache/restore@v4
+        id: cache
+        with:
+          key: backend-api-${{ hashFiles('**/go.sum') }}-${{ hashFiles('**/*.go') }}
+          path: |
+            ~/.cache/golangci-lint
+            ~/.cache/go-build
+            ~/go/pkg/mod
+          lookup-only: true
+
+  backend-cache-save:
+    runs-on: ubuntu-latest
+    needs: backend-cache-restore
+    # always save cache on schedule to make sure there's a fresh build 
+    if: needs.backend-cache-restore.outputs.cache-hit != 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: configure git for private modules
+        run: |
+          git config --global url.https://$GH_ACCESS_TOKEN@github.com/.insteadOf https://github.com/
+
+      - uses: ./.github/actions/setup-go
+
+      - run: go mod download
+      - run: go build ./...
+      - run: go test ./...
+
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v6
+        with:
+          version: ${{ env.golangci_version }}
+          working-directory: app
+
+      - name: save cache
+        uses: actions/cache/save@v4
+        with:
+          key: backend-api-${{ hashFiles('**/go.sum') }}-${{ hashFiles('**/*.go') }}
+          path: |
+            ~/.cache/golangci-lint
+            ~/.cache/go-build
+            ~/go/pkg/mod

@@ -1,0 +1,45 @@
+version: "2"
+run:
+  timeout: 5m
+  modules-download-mode: readonly
+  relative-path-mode: gomod
+
+formatters:
+  enable:
+    - gci
+    - gofmt
+    - gofumpt
+    - golines
+  settings:
+    gci:
+      sections:
+        - standard
+        - prefix(github.com/krhubert/goclean/)
+        - localmodule
+        - default
+      no-inline-comments: true
+      no-prefix-comments: true
+      custom-order: true
+      no-lex-order: true
+
+    gofmt:
+      simplify: true
+      rewrite-rules:
+        - pattern: 'interface{}'
+          replacement: 'any'
+        - pattern: 'a[b:len(a)]'
+          replacement: 'a[b:]'
+
+    gofumpt:
+      module-path: golangci-custom-lint
+      extra-rules: true
+
+    golines:
+      max-len: 200
+      tab-len: 2
+      shorten-comments: false
+      reformat-tags: false
+      chain-split-dots: false
+
+linters:
+  default: none

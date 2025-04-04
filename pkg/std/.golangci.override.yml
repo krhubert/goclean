@@ -1,0 +1,4 @@
+formatters:
+  settings:
+    gofumpt:
+      module-path: github.com/krhubert/goclean/shared

@@ -1,0 +1,11 @@
+linters:
+  enable:
+    - norecvptr
+
+  settings:
+    norecvptr:
+      rules:
+        - path: 'usecase/*.go'
+          pkg: 'usecase'
+          struct: '.*UseCase$'
+          receiver: "uc"

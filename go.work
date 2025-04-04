@@ -1,0 +1,17 @@
+go 1.25.1
+
+use (
+	.
+	./pkg/exp
+	./pkg/ext
+	./pkg/std
+	./pkg/x
+	./services/calendar
+	./services/internal
+	./services/payment
+	./tools/golangci-custom-lint
+	./tools/gonew
+	./tools/gowrench
+	./tools/internal
+	./tools/migrate
+)

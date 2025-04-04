@@ -1,0 +1,42 @@
+name: backend api cache invalidate
+
+permissions:
+  actions: write
+
+on:
+  # github does not provide any mechanism to clean stale cache keys and free up space.
+  # run invalidate cache several times a day and keep only the latest cache keys.
+  schedule:
+    - cron: '0 8 * * *'
+    - cron: '0 12 * * *'
+    - cron: '0 16 * * *'
+
+  # allow to manually trigger the workflow
+  workflow_dispatch:
+  
+jobs:
+  cache-invalidate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Invalidate cache
+        run: |
+          gh extension install actions/gh-actions-cache
+
+          echo "Fetching list of backend cache keys"
+          backendKeys=$(gh actions-cache list --repo $REPO --branch main --key backend-api --sort last-used | tail -n+2 | cut -f 1)
+          echo $backendKeys
+
+          # Setting this to not fail the workflow while deleting cache keys.
+          # This is because the cache keys might not be present in the cache, 
+          # or there might be some other issue while deleting the cache keys.
+          # in such cases, priority is to delete as many cache keys as possible.
+          set +e
+
+          echo "Deleting backend cache keys..."
+          for key in $backendKeys
+          do
+            gh actions-cache delete $key --repo $REPO --branch main --confirm
+          done
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}

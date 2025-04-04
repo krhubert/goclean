@@ -1,0 +1,3 @@
+# output go build binaries
+main
+golangci-custom-lint
