@@ -6,7 +6,7 @@ require (
 	github.com/krhubert/goclean/pkg/ext v0.0.0
 	github.com/krhubert/goclean/pkg/std v0.0.0
 	github.com/krhubert/goclean/tools/internal v0.0.0
-	golang.org/x/mod v0.27.0
+	golang.org/x/mod v0.38.0
 )
 
 replace github.com/krhubert/goclean/pkg/std => ../../pkg/std
